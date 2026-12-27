@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>כרטיס בקרה TENS בתלת-ממד</title>
+<style>/*FONTS*/
+/*CSS*/</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="view" aria-label="מודל תלת-ממדי של הכרטיס"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="tip" hidden></div>
+  <div class="explode">
+    <button id="toggle" type="button">הרכב</button>
+    <input id="amount" type="range" min="0" max="1000" value="0" aria-label="מידת הפירוק">
+    <output id="pct" for="amount">0%</output>
+  </div>
+  <div class="views" role="group" aria-label="זווית מבט">
+    <button type="button" data-view="iso">אלכסון</button>
+    <button type="button" data-view="top">מלמעלה</button>
+    <button type="button" data-view="side">מהצד</button>
+    <button type="button" data-view="bottom">מלמטה</button>
+  </div>
+  <p id="load">טוען את הכרטיס…</p>
+</main>
+<aside id="panel">
+  <header>
+    <h1>כרטיס בקרה TENS</h1>
+    <p id="sub"></p>
+  </header>
+  <div class="search">
+    <input id="q" type="search" placeholder="חיפוש רכיב, ערך, מק״ט או רשת" autocomplete="off" spellcheck="false" dir="auto" role="combobox" aria-expanded="false" aria-controls="hits" aria-label="חיפוש רכיב או רשת">
+    <ul id="hits" role="listbox" hidden></ul>
+  </div>
+  <div id="body"></div>
+</aside>
+<script id="data" type="text/plain">@@DATA@@</script>
+<script>/*JS*/</script>
+</body>
+</html>

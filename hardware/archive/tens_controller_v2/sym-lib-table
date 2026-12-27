@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "TENS")(type "KiCad")(uri "${KIPRJMOD}/TENS.kicad_sym")(options "")(descr "TENS project symbols"))
+)

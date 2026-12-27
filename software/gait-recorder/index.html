@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10262b">
+<title>מעבדת הליכה</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="view">
+    <video id="video" muted playsinline></video>
+    <div id="plumb" hidden></div>
+    <p id="empty">המצלמה כבויה</p>
+    <div id="tags"><span id="fpsTag"></span><span id="hzTag"></span></div>
+    <div id="clock" hidden></div>
+    <button id="closeReplay" hidden>סגירת הניגון</button>
+  </div>
+  <aside id="live">
+    <div id="leg"></div>
+    <div id="values">
+      <div class="big"><b id="angle" dir="ltr">—</b><span id="angleName">זווית השוק</span></div>
+      <dl>
+        <div><dt>טווח, 5 שניות</dt><dd id="span" dir="ltr">—</dd></div>
+        <div><dt>מחזורי הליכה</dt><dd id="cycles">—</dd></div>
+      </dl>
+    </div>
+    <canvas id="trace" aria-label="גרף זווית"></canvas>
+  </aside>
+</div>
+<div id="action">
+  <p id="message" role="status">חבר את החיישן והפעל את המצלמה.</p>
+  <div class="row"><button id="record" disabled>התחלת הקלטה</button><button id="mark" hidden>סימון אירוע</button></div>
+</div>
+<main>
+  <section id="setup">
+    <h2>הכנה</h2>
+    <div class="steps">
+      <button id="sensor"><b>חיישן</b><span>חיבור ב־Bluetooth</span></button>
+      <button id="camera"><b>מצלמה</b><span>הפעלה וכיוון</span></button>
+      <button id="still"><b>עמידה ישרה</b><span>קביעת 0°</span></button>
+      <button id="bent"><b>ברך כפופה לאחור</b><span>קביעת כיוון התנועה</span></button>
+    </div>
+    <div class="fields">
+      <label>קוד נבדק<input id="person" value="P01" maxlength="12" autocomplete="off" autocapitalize="characters"></label>
+      <label>רגל<select id="side"><option value="R">ימין</option><option value="L">שמאל</option></select></label>
+      <label>כיוון ההליכה בתמונה<select id="heading"><option value="right">ימינה</option><option value="left">שמאלה</option></select></label>
+      <label>מרחק המצלמה (מ׳)<input id="distance" type="number" inputmode="decimal" min="0.5" max="20" step="0.1" value="3"></label>
+      <label>מצלמה<select id="device"><option value="">אחורית</option></select></label>
+      <label>איכות<select id="quality"><option value="720">720p</option><option value="1080">1080p</option></select></label>
+      <label>קצב<select id="fps"><option value="60">60fps</option><option value="30">30fps</option></select></label>
+      <label>עצירה אוטומטית<select id="limit"><option value="30">30 שניות</option><option value="60">דקה</option><option value="120" selected>2 דקות</option><option value="300">5 דקות</option></select></label>
+      <label class="wide">הערות<input id="notes" maxlength="300" autocomplete="off"></label>
+      <label class="check wide"><input id="plumbOn" type="checkbox">קו אנכי לכיוון המצלמה</label>
+    </div>
+  </section>
+  <section>
+    <h2>מהלך כל הקלטה</h2>
+    <ol>
+      <li>הנבדק עומד ישר 2 שניות.</li>
+      <li>שלוש בעיטות קצרות עם הרגל שעליה החיישן, מול המצלמה.</li>
+      <li>הליכה רגילה בניצב למצלמה.</li>
+      <li>שלוש בעיטות נוספות בסוף, ואז עוצרים.</li>
+    </ol>
+    <p>הבעיטות נראות גם בווידאו וגם בחיישן, ולכן אפשר לבדוק לפיהן את הסנכרון. מכשיר ה־TENS נשאר כבוי ומנותק מהגוף.</p>
+  </section>
+  <section>
+    <h2>הקלטות</h2>
+    <p id="totals">עדיין אין הקלטות.</p>
+    <div id="takes"></div>
+  </section>
+  <section>
+    <h2>שמירה בדרייב</h2>
+    <p id="driveState"></p>
+    <label>שורת החיבור מהסקריפט<input id="driveLink" type="password" dir="ltr" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec#…"></label>
+    <div class="row"><button id="driveSave">חיבור ובדיקה</button><button id="driveOff" class="quiet">ניתוק</button></div>
+    <label class="check"><input id="driveAuto" type="checkbox" checked>העלאה אוטומטית בסיום כל הקלטה</label>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

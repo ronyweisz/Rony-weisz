@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081417">
+<title>מעבדת תנועה · IMU Live</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081417;color:#f2fbfa;font:16px/1.45 Arial,sans-serif;--green:#79f3cc;--line:#2c4448;--muted:#abc1c4}
+main{margin:auto;max-width:620px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom))}
+header,.row,.links{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:16px}h1,h2,p{margin:0}h1{font-size:1.35rem}h2{font-size:1rem}
+small,.label{font-size:.875rem;color:var(--muted)}
+.brand{color:var(--green);font:bold .8rem monospace;letter-spacing:.1em;text-align:right}
+button,input,select,a{font:inherit;color:inherit;min-height:46px;border:1px solid #3a5659;border-radius:13px;background:#15292e;padding:9px 12px;font-weight:600;text-align:center}
+button,a,select{cursor:pointer;touch-action:manipulation}
+button:disabled,input:disabled,select:disabled{opacity:.48;cursor:default}
+button:active,a:active{transform:scale(.98)}
+#ble{color:var(--green);display:flex;align-items:center;gap:6px;font-size:.94rem}
+#ble.on{color:#ffc19b}svg{width:21px;height:21px}
+.panel{background:#102226;border:1px solid var(--line);border-radius:21px;padding:15px;margin-bottom:12px}
+.scope{background:linear-gradient(165deg,#153339,#102226 75%);overflow:hidden}
+#angle{font:600 clamp(42px,11vw,62px)/1.1 Arial;letter-spacing:-.035em;display:block;margin:5px 0;color:var(--green)}
+#timer{font:500 1.75rem monospace;display:block;margin:5px 0}
+canvas{display:block;width:100%;height:84px;margin:10px 0 5px}
+#camera{position:relative;border-radius:16px;overflow:hidden;background:#000;margin-bottom:12px}
+video{display:block;width:100%;max-height:42vh;object-fit:contain}
+#camera span{position:absolute;top:10px;left:10px;background:#152226de;padding:5px 10px;border-radius:9px;color:white;font:14px monospace}
+#camera span:before{content:'●';color:#ff686b;margin-right:7px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:.9rem}
+input,select{width:100%;min-width:0;color:white;font-size:1.1rem;appearance:none}
+.pick{position:relative}.pick:after{content:'⌄';position:absolute;left:12px;bottom:11px;pointer-events:none}
+#record{background:var(--green);color:#06221e;min-height:55px;font-size:1.12rem;border:none;width:100%;margin-top:14px}
+#record:before{content:'';display:inline-block;width:13px;height:13px;border-radius:50%;margin-left:9px;background:currentColor}
+#record.stop{background:#ff8885;color:#350708}#record.stop:before{border-radius:2px}
+#message{color:var(--muted);font-size:.93rem;margin:12px 0 0}
+#message.warn,.warn{color:#ffbf83}
+#zero,#reset{flex:1;font-size:.92rem;padding:10px 5px}
+#reset{color:#ffcf9c}
+#notes{font-size:.86rem;color:var(--muted);margin:9px 2px 22px}
+.links{margin-top:12px;flex-wrap:wrap}a{flex:1;text-decoration:none;color:var(--green);font-size:.91rem}
+.result p{margin:6px 0;font-size:.94rem}summary{cursor:pointer;color:var(--muted)}
+details p{margin-top:8px;font-size:.92rem}
+[hidden]{display:none!important}body.busy canvas{height:50px}
+@media(max-width:380px){main{padding-inline:10px}#ble{padding:7px}h1{font-size:1.16rem}.panel{padding:12px}}
+</style>
+<main>
+<header><div><div class="brand" dir="ltr">IMU / LIVE</div><h1>מעבדת תנועה</h1></div>
+<button id="ble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 6l13 12-6 5V1l6 5L5 18"/></svg><span id="connectLabel">חיבור Bluetooth</span></button></header>
+<section id="camera" hidden><video muted playsinline autoplay id="preview"></video><span dir="ltr" id="cameraRate"></span></section>
+<section class="panel scope">
+<div class="row"><div><small id="angleLabel">זווית החיישן · Pitch</small><bdi dir="ltr" id="angle">—°</bdi></div>
+<div dir="ltr"><small id="timeLabel" dir="rtl">משך צילום</small><b id="timer">00:30</b></div></div>
+<canvas id="trace" aria-label="זווית בחמש השניות האחרונות"></canvas>
+<div class="row"><small id="signal">החיישן מנותק</small><small dir="ltr" id="rate">— Hz</small></div>
+</section>
+<section class="panel">
+<div class="controls">
+<label>משך בשניות<input id="seconds" dir="ltr" type="number" inputmode="numeric" min="1" max="600" step="1" value="30"></label>
+<label class="pick">קצב צילום<select id="fps" dir="ltr"><option value="60">60 FPS</option><option value="30">30 FPS</option></select></label>
+</div>
+<button id="record" disabled>התחלת הקלטה</button>
+<p id="message" role="status">להתחלה, חבר את LILYGO-IMU ב־Bluetooth.</p>
+</section>
+<div class="row"><button id="zero" disabled>איפוס זווית בלבד</button><button id="reset" disabled>איפוס זווית ו־80 Hz</button></div>
+<p id="notes">איפוס משולב מפעיל את כפתורי ה־TENS ומעקב תדר לפי זווית. לבדיקת זווית בלבד השתמש באיפוס המקומי.</p>
+<div id="results"></div>
+<details><summary>איך משווים בין הווידאו לחיישן?</summary>
+<p>הצב את הטלפון במיקום קבוע מול מישור התנועה. התחל במנוחה ובצע תנועת ייחוס ברורה בתחילת הצילום ובסופו. שמור את המסך פעיל ואת האפליקציה בחזית.</p>
+<p>בכל הקלטה נשמרים סרטון ללא קול, נתוני חיישן וטבלת פריימים. זמני ההגעה בטלפון כוללים השהיית Bluetooth. השתמש בתנועות הייחוס כדי לאמוד את הפרש הזמנים. Pitch מודד את נטיית החיישן, ולא בהכרח את זווית הברך.</p>
+<p>הקבצים נשארים בדפדפן במכשיר. הורד את שלושת הקבצים לפני ניקוי נתוני האתר. אם המחשב מחובר לבקר, נתק אותו לפני החיבור מהטלפון.</p></details>
+</main>
+<script type="module" src="./app.js"></script>
+</html>

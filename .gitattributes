@@ -1,0 +1,10 @@
+* text=auto
+*.stl binary
+*.step -text
+*.kicad_pcb -text
+*.kicad_sch -text
+*.pptx binary
+*.xlsx binary
+*.pdf binary
+*.png binary
+*.zip binary

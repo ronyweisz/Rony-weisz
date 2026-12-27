@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "TENS2")(type "KiCad")(uri "${KIPRJMOD}/TENS2.pretty")(options "")(descr "Project footprints"))
+)

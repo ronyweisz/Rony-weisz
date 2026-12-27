@@ -1,0 +1,46 @@
+Refs,Qty,Value,Part number / note,Footprint,Fit
+A1,1,LILYGO T-Display V1.1,2x female header 1x12 2.54mm,LILYGO_T-Display_Socket,yes
+C1 C5 C9 C10 C8 C11 C16,7,100n,,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,yes
+C13 C14,2,47p DNP,,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,DO NOT FIT
+C15,1,100p,,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,yes
+C2,1,100u 25V,100uF 25V SMD 6.3x7.7,CP_Elec_6.3x7.7,yes
+C3,1,10u 25V,,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,yes
+C4,1,22u 16V,,C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,yes
+C6 C7 C12,3,10u 16V,,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,yes
+D1,1,SMAJ12A,SMAJ12A,D_SMA,yes
+D11,1,RED CS,LED 0805 red,LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder,yes
+D2,1,GREEN 9V,LED 0805 green,LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder,yes
+D3,1,GREEN 5V,LED 0805 green,LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder,yes
+D4,1,SS14,SS14,D_SMA,yes
+D5,1,GREEN 3V3,LED 0805 green,LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder,yes
+D6,1,YELLOW TENS,LED 0805 yellow,LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder,yes
+D7,1,RED UP,LED 0805 red,LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder,yes
+D8 D10,2,SMAJ24CA,SMAJ24CA,D_SMA,yes
+D9,1,RED DOWN,LED 0805 red,LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder,yes
+F1,1,0.75A PTC,MF-MSMF075/24-2,Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder,yes
+F2,1,0.5A PTC,1206L050/15 or similar,Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder,yes
+J1,1,BATTERY 9V IN,Molex KK-254 22-27-2021,Molex_KK-254_AE-6410-02A_1x02_P2.54mm_Vertical,yes
+J2,1,TENS 9V OUT,Molex KK-254 22-27-2031,Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical,yes
+J3,1,IMU BNO086,Molex KK-254 22-27-2081,Molex_KK-254_AE-6410-08A_1x08_P2.54mm_Vertical,yes
+J4,1,TENS BUTTONS,Molex KK-254 22-27-2041,Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical,yes
+J5,1,TENS INTENSITY,Molex KK-254 22-27-2071,Molex_KK-254_AE-6410-07A_1x07_P2.54mm_Vertical,yes
+JP1,1,SDA / TX,,PinHeader_1x03_P2.54mm_Vertical,yes
+JP2,1,SCL,,PinHeader_1x03_P2.54mm_Vertical,yes
+JP3,1,PS0,,PinHeader_1x03_P2.54mm_Vertical,yes
+JP4,1,FORCE TENS ON,,PinHeader_1x02_P2.54mm_Vertical,yes
+Q1 Q2 Q3,3,AO3401A,AO3401A,SOT-23,yes
+Q4,1,2N7002,2N7002,SOT-23,yes
+R1 R3 R8 R22 R25 R27 R30,7,10k,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,yes
+R16 R19 R29,3,100,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,yes
+R2 R7 R10,3,100k,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,yes
+R21 R23 R26,3,330,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,yes
+R4 R11 R17 R18,4,4.7k,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,yes
+R5,1,2.2k,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,yes
+R9 R6 R12 R14 R15 R20 R24 R28 R32 R31,10,1k,,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,yes
+SW1,1,ON / OFF,C&K PVA1EEH11.2NV2 (push-push),SW_Push_2P1T_Toggle_CK_PVA1xxH1xxxxxxV2,yes
+U1,1,TSR_1-2450,TRACO TSR 1-2450,Converter_DCDC_TRACO_TSR-1_THT,yes
+U2,1,USBLC6-2SC6,USBLC6-2SC6,SOT-23-6,yes
+U3 U4,2,AQY212EH,Panasonic AQY212EH,DIP-4_W7.62mm_LongPads,yes
+U5,1,MCP4251-103E/P,MCP4251-103E/P + DIP-14 socket,DIP-14_W7.62mm_Socket,yes
+U7 U8,2,USBLC6-4SC6,USBLC6-4SC6,SOT-23-6,yes
+JP1 JP2 JP3,3,Jumper cap 2.54mm,,,yes

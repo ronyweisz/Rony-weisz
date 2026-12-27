@@ -1,0 +1,322 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>מעבדת תנועה · IMU Live</title>
+<style>
+:root{--bg:#0b111b;--panel:#131e2d;--line:#29384c;--text:#e9f0fa;--muted:#9aaec6;--orange:#ffb35b;--blue:#6eb6ff;--green:#62dbb3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}main{max-width:1500px;margin:auto;padding:28px}header{display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:28px;margin:6px 0}h2{font-size:17px;margin:0 0 12px}p{color:var(--muted);line-height:1.6}.eyebrow{color:var(--green);font:12px monospace;letter-spacing:2px}button,input,select{font:inherit;color:var(--text);background:#1b2a3e;border:1px solid #3b506b;border-radius:8px;padding:10px}button{cursor:pointer}button:hover{border-color:var(--green)}button:disabled{opacity:.4;cursor:default}.primary{background:var(--green);color:#08251d;font-weight:bold}.status{border:1px solid var(--line);border-radius:30px;padding:10px 16px;color:var(--muted)}.status.good{color:var(--green)}.controls,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:16px;margin:22px 0}label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px}input{width:110px}select{min-width:100px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{padding:17px}.card small{color:var(--muted)}.value{font:32px monospace;margin:12px 0;color:var(--blue);direction:ltr;text-align:right}.pitch{color:var(--orange)}.grid{display:grid;grid-template-columns:1fr 330px;gap:16px;margin-top:16px}.panel{padding:20px;min-width:0}.plots{display:grid;gap:16px}canvas{display:block;width:100%;height:270px}#shankPlot{height:220px}#accelPlot{height:230px}.legend{display:flex;gap:18px;font-size:12px;color:var(--muted);flex-wrap:wrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px}.subtle{font-size:12px;color:var(--muted)}.warn{color:var(--orange)}.error{color:#ff8f93}.side{display:flex;flex-direction:column;gap:16px}.leg{height:260px;display:flex;align-items:center;justify-content:center}.leg svg{width:230px;height:250px}.metric{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.metric span:last-child{font-family:monospace}#message{min-height:24px;color:var(--muted);line-height:1.5}.recording{color:#ff8f93}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.section-head select{padding:5px}.comparison{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}input[type=file]{width:100%;font-size:12px}footer{margin-top:20px;color:var(--muted);font-size:12px}a{color:var(--green)}@media(max-width:1000px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.side{display:grid;grid-template-columns:1fr 1fr}}@media(max-width:600px){main{padding:14px}header{align-items:start;flex-direction:column}.side{display:flex}.value{font-size:26px}}
+</style>
+<main><header><div><div class="eyebrow">TENS–IMU / MOTION LAB</div><h1>מעבדת תנועה בזמן אמת</h1><div class="subtle">BNO086 · LILYGO ESP32 · Bluetooth LE</div></div><div id="status" class="status">מנותק</div></header>
+<div class="controls"><button id="connect" class="primary">חיבור Bluetooth</button><button id="disconnect">ניתוק</button><label>משך הקלטה (שניות; 0 = ידני)<input id="duration" type="number" min="0" max="3600" value="30"></label><button id="record">● התחלת הקלטה</button><button id="stop" disabled>עצירה ושמירה</button><button id="download" disabled>הורדת CSV</button><span id="recordInfo" class="subtle"></span></div>
+<div class="controls"><button id="frequencyUp" disabled>העלאת תדר +</button><button id="frequencyDown" disabled>הורדת תדר −</button><button id="retryCommands" hidden>בדוק שוב את כפתורי התדר</button><button id="servoStep" disabled>הזז סרוו +10°</button><label>תדר התחלתי רצוי (Hz) <select id="frequencyStart" disabled></select></label><button id="frequencySet" disabled>קבע תדר התחלתי</button><button id="resetMotion" disabled>אפס זווית ל־0° ותדר ל־80 Hz</button><span id="commandTiming"></span><span id="frequencyEstimate">תדר משוער לא ידוע</span><span id="benchStatus" role="status">ממתין לחיבור לבקר</span></div>
+<div class="controls"><label>עוצמה ערוץ 1 (0–128)<input id="level1" type="number" min="0" max="128" step="1" value="0"></label><button id="setLevel1" disabled>קבע ערוץ 1</button><label>עוצמה ערוץ 2 (0–128)<input id="level2" type="number" min="0" max="128" step="1" value="0"></label><button id="setLevel2" disabled>קבע ערוץ 2</button><button id="intensityOff" disabled>עוצמה 0 בשני הערוצים</button><span id="intensityState" class="subtle">עוצמה: 0 / 0 (הבקר מאפס בהפעלה ובניתוק)</span></div>
+<section class="panel" aria-labelledby="mappingTitle">
+<h2 id="mappingTitle">סולם זווית ותדר בבקר</h2>
+<p class="subtle">0° הוא תנוחת החיישן בזמן לחיצה על איפוס. זוויות שליליות מורידות את תדר היעד וחיוביות מעלות אותו.</p>
+<div id="frequencyScale" style="display:flex;width:100%;height:24px;direction:ltr;border-radius:4px;overflow:hidden" aria-hidden="true"></div>
+<div id="frequencyScaleLabels" style="position:relative;height:2em;direction:ltr;margin:6px 4px 0"></div>
+</section>
+<div id="message">לחץ על חיבור Bluetooth ובחר LILYGO-IMU. כפתורי התדר מיועדים לבדיקה ידנית על השולחן.</div>
+<section class="cards"><div class="card"><small>ROLL · מעלות</small><div id="roll" class="value">—</div><small>סיבוב סביב X</small></div><div class="card"><small>PITCH · מעלות</small><div id="pitch" class="value pitch">—</div><small>סיבוב סביב Y</small></div><div class="card"><small>YAW · מעלות</small><div id="yaw" class="value">—</div><small>סיבוב סביב Z</small></div><div class="card"><small>זווית השוק לפי Pitch · מעלות</small><div id="shank" class="value pitch">—</div><small id="rangeState">ממתין לנתונים</small></div></section>
+<div class="grid"><div class="plots"><section class="panel"><div class="section-head"><h2>זוויות לאורך זמן</h2><label>חלון תצוגה<select id="window"><option value="10">10 שניות</option><option value="30" selected>30 שניות</option><option value="60">60 שניות</option></select></label></div><div class="legend"><span><i class="dot" style="background:#6eb6ff"></i>Roll</span><span><i class="dot" style="background:#ffb35b"></i>Pitch</span><span><i class="dot" style="background:#62dbb3"></i>Yaw</span><span>זוויות Euler גולמיות; קפיצה ב־±180° היא מעבר ייצוג</span></div><canvas id="anglesPlot"></canvas></section>
+<section class="panel"><h2>זווית השוק ותחום העבודה</h2><div class="legend"><span>כתום: מדידה נוכחית</span><span>סגול: הקלטה קודמת</span><span>קווים מקווקווים: ‎±80°</span></div><canvas id="shankPlot"></canvas><div class="comparison"><label>השוואת CSV שנשמר בממשק<input id="import" type="file" accept=".csv"></label><button id="clearCompare">הסרת השוואה</button><span id="compareInfo" class="subtle">ההשוואה מיושרת לתחילת ההקלטות</span></div></section>
+<section class="panel"><h2>תאוצות X / Y / Z</h2><div id="accelState" class="warn">אין תאוצות בשידור הנוכחי. נדרשת הרחבה של קושחת הבקר.</div><div class="legend"><span>X — כחול</span><span>Y — כתום</span><span>Z — ירוק</span><span>יחידות: m/s²; לא כוח בניוטון</span></div><canvas id="accelPlot"></canvas><div id="accelValues" class="subtle">X: — · Y: — · Z: —</div></section></div>
+<aside class="side"><section class="panel"><h2>אירועי תנועה · ניסיוני</h2><div id="motionState" class="value">ממתין</div><div id="motionSpeed" class="subtle"></div><div id="pauseHint" class="warn"></div><p class="subtle">מנוחה זוויתית אינה מזהה ישיבה או שכיבה. זיהוי פגיעה בקרקע ושלבי צעד אינו זמין בשידור הנוכחי. החיווי אינו שולט ב־TENS.</p><label>סף מנוחה (מעלות/שנייה)<input id="restSpeed" type="number" min="0.1" step="1" value="6"></label><br><label>סף תנועה (מעלות/שנייה)<input id="moveSpeed" type="number" min="1" step="1" value="15"></label><br><label>משך יציבות למנוחה (מילישניות)<input id="restMs" type="number" min="200" step="100" value="800"></label><p class="subtle">ספי התחלה ניסיוניים; יש לאמת מול וידאו. המהירות היא מדד משינוי זוויות Euler, ולא מדידת גירוסקופ.</p><button id="saveEvents">הורדת יומן אירועים</button><div id="eventLog" class="subtle" style="max-height:180px;overflow:auto;margin-top:12px"></div></section><section class="panel"><h2>כיוון השוק</h2><div class="leg"><svg viewBox="-65 0 360 250"><line x1="115" y1="20" x2="115" y2="220" stroke="#40546d" stroke-dasharray="5 5"/><line x1="25" y1="220" x2="205" y2="220" stroke="#40546d"/><g id="legDrawing" transform="rotate(0 115 40)"><path d="M115 40 L115 200" stroke="#ffb35b" stroke-width="21" stroke-linecap="round"/><circle cx="115" cy="200" r="14" fill="#ebf3ff"/><circle cx="115" cy="40" r="10" fill="#62dbb3"/></g></svg></div><div class="subtle">המחשה של זווית השוק המחושבת. אינה מדידת וידאו.</div></section>
+<section class="panel"><h2>ייחוס הזווית</h2><label>Pitch במצב אפס (מעלות)<input id="zero" type="number" step="0.01" value="0"></label><br><label>כיוון<select id="sign"><option value="1">כיוון Pitch המקורי</option><option value="-1">היפוך סימן</option></select></label><p class="subtle">זווית שוק = כיוון × (Pitch − אפס). ערך אפס התחלתי: 0°, ללא אימות מול אנך.</p><button id="calibrate">כיול אפס: ממוצע שנייה יציבה</button><p class="subtle">החזק את השוק במצב הייחוס ללא תנועה. הכיול מקומי לממשק ואינו משנה את קושחת הבקר. במהלך הקלטה ההגדרות נעולות.</p><div id="zeroInfo" class="subtle"></div></section>
+<section class="panel"><h2>איכות החיבור</h2><div class="metric"><span>קצב קבלה</span><span id="rate">—</span></div><div class="metric"><span>הודעות</span><span id="received">0</span></div><div class="metric"><span>הודעות לא תקינות</span><span id="rejected">0</span></div><div class="metric"><span>כיול בקושחה</span><span id="fwcal">—</span></div><div class="metric"><span>חבילות חסרות בחיישן</span><span id="missing">—</span></div><div class="metric"><span>שגיאות UART</span><span id="errors">—</span></div><div class="metric"><span>גלישות / השמטות (לא נמדד)</span><span id="overflow">—</span></div><p id="freshness" class="subtle">טרם התקבלו נתונים</p></section></aside></div><footer>הנתונים נשארים במחשב. סגירת הדף בזמן הקלטה מאבדת את ההקלטה שלא הורדה. גרסת BLE הנוכחית משדרת זוויות בלבד.</footer></main>
+<script type="module">
+// Exploratory angular-motion detector. Thresholds require validation on recorded trials.
+class MotionEvents {
+  constructor(){this.reset();}
+  reset(){this.prev=null;this.speed=0;this.state='unknown';this.pending=null;this.since=0;}
+  update(s,{restSpeed=6,moveSpeed=15,restMs=800}={}){
+    const events=[];
+    if(s.reset)this.reset();
+    const dt=this.prev?s.time_ms-this.prev.time_ms:0;
+    if(!this.prev||dt<=0||dt>250){this.reset();this.prev=s;return {state:this.state,speed:0,events};}
+    const delta=k=>((s[k]-this.prev[k]+540)%360)-180;
+    const raw=Math.hypot(...['roll_deg','pitch_deg','yaw_deg'].map(delta))*1000/dt;
+    this.speed+=(1-Math.exp(-dt/100))*(raw-this.speed);this.prev=s;
+    const target=this.speed<restSpeed?'rest':this.speed>moveSpeed?'moving':null;
+    if(!target||target===this.state){this.pending=null;}
+    else {
+      if(this.pending!==target){this.pending=target;this.since=s.time_ms;}
+      if(s.time_ms-this.since>=(target==='rest'?restMs:80)){
+        const old=this.state;this.state=target;this.pending=null;
+        events.push(target==='rest'?'rest_start':old==='rest'?'movement_start':'motion_detected');
+      }
+    }
+    return {state:this.state,speed:this.speed,events};
+  }
+}
+const detector=new MotionEvents();let motion={state:'unknown',speed:0,events:[]},eventRows=[];
+const eventNames={rest_start:'תחילת מנוחה זוויתית',movement_start:'תחילת תנועה',motion_detected:'זוהתה תנועה',sensor_reset:'איפוס בקר',data_gap:'פער נתונים',disconnected:'ניתוק'};
+function logEvent(type,s){eventRows.push({host_ms:s.host_ms,time_ms:s.time_ms,event:type,pitch_deg:s.pitch_deg,recording:recording?1:0,rest_speed_deg_s:Number($('restSpeed').value),move_speed_deg_s:Number($('moveSpeed').value),rest_duration_ms:Number($('restMs').value)});if(eventRows.length>10000)eventRows.shift();$('eventLog').textContent=eventRows.slice(-12).reverse().map(e=>new Date(e.host_ms).toLocaleTimeString('he-IL')+' · '+eventNames[e.event]).join(' | ');}
+const $=id=>document.getElementById(id),colors=['#6eb6ff','#ffb35b','#62dbb3'];let samples=[],latest=null,connected=false,recording=false,recordRows=[],lastRecord=[],recordStart=0,recordDuration=0,compare=[],lastDraw=0,calibration=null,zero=0,sign=1,resetCount=0;
+function message(t,error=false){$('message').textContent=t;$('message').className=error?'error':'';}
+function settings(){zero=Number($('zero').value);sign=Number($('sign').value);if(!Number.isFinite(zero))zero=0;}
+$('zero').onchange=settings;$('sign').onchange=settings;
+function lock(v){for(const id of ['zero','sign','calibrate','restSpeed','moveSpeed','restMs'])$(id).disabled=v;}
+function computed(s){return sign*(s.pitch_deg-zero);}
+$('calibrate').onclick=()=>{if(!connected||!latest||Date.now()-latest.host_ms>1000)return message('נדרש זרם נתונים פעיל לכיול.',true);calibration={start:performance.now(),v:[]};$('zeroInfo').textContent='מודד שנייה אחת — שמור על יציבות';};
+function startRecord(){if(!connected||!latest||Date.now()-latest.host_ms>1000)return message('אין נתונים עדכניים להקלטה.',true);if(calibration)return message('המתן לסיום הכיול.',true);settings();recordRows=[];recording=true;recordStart=performance.now();recordDuration=Math.max(0,Number($('duration').value)||0);lock(true);$('record').disabled=true;$('stop').disabled=false;$('recordInfo').className='recording';message('ההקלטה פעילה. בסיום יישמר קובץ CSV עם כל הדגימות.');}
+$('record').onclick=startRecord;$('stop').onclick=()=>finish('ההקלטה הסתיימה');
+function download(rows){if(!rows.length)return;const keys=Object.keys(rows[0]);const csv='\uFEFF'+keys.join(',')+'\r\n'+rows.map(r=>keys.map(k=>r[k]??'').join(',')).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=`IMU_${new Date().toISOString().replace(/[:.]/g,'-')}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+function finish(reason){if(!recording)return;recording=false;lastRecord=recordRows.slice();lock(false);$('record').disabled=false;$('stop').disabled=true;$('download').disabled=!lastRecord.length;$('recordInfo').className='subtle';$('recordInfo').textContent=`${lastRecord.length} דגימות נשמרו`;message(reason);download(lastRecord);}
+$('download').onclick=()=>download(lastRecord);
+$('saveEvents').onclick=()=>download(eventRows);
+for(const id of ['restSpeed','moveSpeed','restMs'])$(id).onchange=()=>{const r=Number($('restSpeed').value),m=Number($('moveSpeed').value),d=Number($('restMs').value);if(!(r>0&&m>r&&d>=200)){message('נדרש סף תנועה גדול מסף מנוחה חיובי, ומשך יציבות של לפחות 200 מילישניות.',true);$('restSpeed').value=6;$('moveSpeed').value=15;$('restMs').value=800;}detector.reset();};
+
+const es=new EventTarget();
+const serviceId='980fc320-99a6-45dd-a1ef-80531b125b50';
+const sampleId='980fc321-99a6-45dd-a1ef-80531b125b50';
+const commandId='980fc322-99a6-45dd-a1ef-80531b125b50';
+const resultId='980fc323-99a6-45dd-a1ef-80531b125b50';
+const up=$('frequencyUp'),down=$('frequencyDown'),servo=$('servoStep');
+const benchStatus=$('benchStatus'),frequencyEstimate=$('frequencyEstimate');
+const frequencies=Array.from({length:48},(_,i)=>i<20?i+1:20+5*(i-19));
+const initialFrequency=$('frequencyStart'),setInitial=$('frequencySet'),resetMotion=$('resetMotion');
+resetMotion.onclick=()=>void sendPress('Z');
+const scale=$('frequencyScale'),scaleLabels=$('frequencyScaleLabels');
+const minPitch=-60,maxPitch=90;
+const scalePoints=Array.from({length:23},(_,i)=>({
+ angle:i<=6?(i-6)*10:(i-6)*90/16,
+ hz:50+5*i
+}));
+for(const [i,point] of scalePoints.entries()){
+ const shade=Math.round(30+205*i/(scalePoints.length-1));
+ const band=document.createElement('span');
+ const left=i===0?minPitch:(scalePoints[i-1].angle+point.angle)/2;
+ const right=i===scalePoints.length-1?maxPitch:(point.angle+scalePoints[i+1].angle)/2;
+ band.style.backgroundColor='rgb('+shade+' '+shade+' '+shade+')';
+ band.style.flexGrow=right-left;
+ band.style.flexBasis='0';
+ band.title=point.hz+' Hz';
+ scale.append(band);
+}
+for(const [angle,hz] of [[minPitch,50],[0,80],[45,120],[maxPitch,160]]){
+ const label=document.createElement('span');
+ label.textContent=angle+'° / '+hz+' Hz';
+ label.style.position='absolute';
+ label.style.whiteSpace='nowrap';
+ label.style.left=((angle-minPitch)/(maxPitch-minPitch)*100)+'%';
+ label.style.transform=angle===minPitch?'none':angle===maxPitch?'translateX(-100%)':'translateX(-50%)';
+ scaleLabels.append(label);
+}
+frequencies.forEach((hz,index)=>initialFrequency.add(new Option(String(hz),String(index))));
+initialFrequency.selectedIndex=-1;
+initialFrequency.onchange=updateButtons;
+setInitial.onclick=()=>{
+ const target=initialFrequency.selectedIndex;
+ if(target>=0)void sendPress('H',target);
+};
+let commandLink=null,resultLink=null,busyLink=null,frequencyIndex=null;
+let sequence=crypto.getRandomValues(new Uint32Array(1))[0]&0xffffff;
+function updateButtons(){
+ const inactive=!commandLink||!resultLink||busyLink===commandLink;
+ resetMotion.disabled=servo.disabled=initialFrequency.disabled=inactive;
+ $('setLevel1').disabled=$('setLevel2').disabled=$('intensityOff').disabled=inactive;
+ setInitial.disabled=inactive||initialFrequency.selectedIndex<0;
+ up.disabled=inactive||frequencyIndex===frequencies.length-1;
+ down.disabled=inactive||frequencyIndex===0;
+ frequencyEstimate.textContent=frequencyIndex===null?'תדר משוער לא ידוע':
+  'תדר משוער '+frequencies[frequencyIndex]+' Hz';
+}
+let levels=[0,0];
+async function sendPress(code,target=0,level=0){
+ const link=commandLink,result=resultLink;
+ if(!link||!result||busyLink===link)return;
+ sequence=(sequence+1)&0xffffff;
+ const bytes=new Uint8Array([code.charCodeAt(0),sequence&255,(sequence>>>8)&255,sequence>>>16]);
+ const payload=code==='H'?new Uint8Array([...bytes,target]):code==='I'?new Uint8Array([...bytes,target,level]):bytes;
+ busyLink=link;
+ benchStatus.textContent=code==='H'?'קובע תדר. הפעולה אורכת כ־10–19 שניות…':'שולח פקודה לבקר…';
+ updateButtons();
+ let timer,receiveResult;
+ const started=performance.now();
+ try{
+  const completed=new Promise(resolve=>{
+   receiveResult=event=>{
+    const value=event.target.value;
+    if(value.byteLength===4&&bytes.every((byte,i)=>value.getUint8(i)===byte))resolve();
+   };
+   result.addEventListener('characteristicvaluechanged',receiveResult);
+  });
+  await Promise.race([
+   Promise.all([link.writeValueWithResponse(payload),completed]),
+   new Promise((_,reject)=>{
+    timer=setTimeout(()=>reject(new Error('לא התקבל אישור ביצוע מהבקר')),(code==='H'||code==='Z')?26000:5000);
+   })
+  ]);
+  if(commandLink!==link)return;
+  $('commandTiming').textContent='זמן פקודה עד אישור מהבקר '+Math.round(performance.now()-started)+' ms';
+  if(code==='I')levels[target]=level;
+  if(code==='O')levels=[0,0];
+  if(code==='I'||code==='O'){
+   $('intensityState').textContent='עוצמה: '+levels[0]+' / '+levels[1]+' מתוך 128';
+   benchStatus.textContent='הבקר אישר את רמת העוצמה.';
+   return;
+  }
+  if(code==='Z')frequencyIndex=null;
+  else if(code==='H')frequencyIndex=target;
+  else if(frequencyIndex!==null && (code==='U'||code==='D'))frequencyIndex+=code==='U'?1:-1;
+  benchStatus.textContent=code==='Z'?'רצף האיפוס הושלם. הבקר מעדכן יעדי תדר לפי הזווית.':code==='S'?'הבקר סיים את פקודת הסרוו.':'הבקר סיים את פעולת GPIO. בדוק את התדר בצג המכשיר.';
+ }catch(error){
+  if(commandLink===link){
+   $('disconnect').onclick?.();
+   benchStatus.textContent=error.message+'. בדוק את מצב המכשיר והתחבר מחדש.';
+  }
+ }finally{
+  clearTimeout(timer);
+  result.removeEventListener('characteristicvaluechanged',receiveResult);
+  if(busyLink===link)busyLink=null;
+  updateButtons();
+ }
+}
+up.onclick=()=>sendPress('U');
+down.onclick=()=>sendPress('D');
+servo.onclick=()=>sendPress('S');
+function sendLevel(channel){
+ const input=$('level'+(channel+1));
+ const level=Math.round(Number(input.value));
+ if(!Number.isFinite(level)||level<0||level>128){benchStatus.textContent='עוצמה חייבת להיות בין 0 ל־128';return;}
+ input.value=level;
+ void sendPress('I',channel,level);
+}
+$('setLevel1').onclick=()=>sendLevel(0);
+$('setLevel2').onclick=()=>sendLevel(1);
+$('intensityOff').onclick=()=>{$('level1').value=$('level2').value=0;void sendPress('O');};
+
+
+function decodeBLE(view){
+ if(view.byteLength!==20||view.getUint8(0)!==1)return null;
+ const angle=i=>view.getInt16(i,true)/100;
+ const yaw=angle(6),pitch=angle(8),roll=angle(10);
+ if(Math.abs(pitch)>90||Math.abs(roll)>180||Math.abs(yaw)>180)return null;
+ return {
+  time_ms:view.getUint32(1,true),packet_index:view.getUint8(5),
+  roll_deg:roll,pitch_deg:pitch,yaw_deg:yaw,shank_angle_deg:pitch,
+  in_range:Number(Math.abs(pitch)<=80),calibrated:0,
+  missing_packets:view.getUint32(12,true),uart_errors:view.getUint32(16,true),
+  rx_overflows:null,dropped_lines:null,accelAvailable:false,host_ms:Date.now()
+ };
+}
+const emit=(type,data)=>es.dispatchEvent(new MessageEvent(type,{data:JSON.stringify(data)}));
+$('disconnect').disabled=true;
+$('connect').onclick=async()=>{
+ if(!navigator.bluetooth)return message('נדרש דפדפן עם Web Bluetooth. נסה Chrome או Edge במחשב ובדוק ש־Bluetooth פעיל.',true);
+ $('connect').disabled=true;
+ let device,characteristic,received=0,rejected=0,closed=false,prev=null;
+ const status=(connected,connecting=false)=>emit('status',{connected,connecting,received,rejected,port:'LILYGO-IMU · BLE'});
+ function receive(event){
+  if(closed)return;
+  const row=decodeBLE(event.target.value);
+  if(!row){$('rejected').textContent=++rejected;return}
+  row.reset=prev!==null&&row.time_ms<prev;
+  prev=row.time_ms;
+  $('received').textContent=++received;
+  if(received===1)message('מתקבלות דגימות ב־Bluetooth');
+  emit('samples',[row]);
+ }
+ function close(){
+  if(closed)return;
+  closed=true;
+  commandLink=null;
+  resultLink=null;
+  frequencyIndex=null;
+  levels=[0,0];
+  $('intensityState').textContent='עוצמה: 0 / 0 (הבקר מאפס בהפעלה ובניתוק)';
+  initialFrequency.selectedIndex=-1;
+  $('commandTiming').textContent='';
+  $('retryCommands').hidden=true;
+  $('retryCommands').onclick=null;
+  benchStatus.textContent="ממתין לחיבור לבקר";
+  updateButtons();
+  characteristic?.removeEventListener('characteristicvaluechanged',receive);
+  device?.removeEventListener('gattserverdisconnected',close);
+  if(device){try{device.gatt.disconnect()}catch{ /* May already be disconnected. */ }}
+  status(false);
+  if(calibration){calibration=null;$('zeroInfo').textContent='הכיול בוטל עקב ניתוק'}
+  if(recording)finish('החיבור הופסק');
+  else message('החיבור נותק. לחיבור מחדש לחץ על חיבור Bluetooth.');
+  $('disconnect').disabled=true;
+  $('connect').disabled=false;
+ }
+ async function connectionStep(label,operation,timeout=8000){
+  benchStatus.textContent=label+'…';
+  let timer;
+  try{
+   return await Promise.race([
+    operation(),
+    new Promise((_,reject)=>{
+     timer=setTimeout(()=>reject(new Error(label+' לא הושלם בזמן')),timeout);
+    })
+   ]);
+  }finally{
+   clearTimeout(timer);
+  }
+ }
+ try{
+  status(false,true);
+  benchStatus.textContent='בחר LILYGO-IMU בחלון Bluetooth של הדפדפן';
+  device=await navigator.bluetooth.requestDevice({filters:[{services:[serviceId]}]});
+  device.addEventListener('gattserverdisconnected',close);
+  const server=await connectionStep('חיבור לבקר',()=>device.gatt.connect(),12000);
+  const service=await connectionStep('איתור שירות BLE',()=>server.getPrimaryService(serviceId));
+  characteristic=await connectionStep('איתור ערוץ דגימות',()=>service.getCharacteristic(sampleId));
+  if(closed)return;
+  samples=[];latest=null;
+  characteristic.addEventListener('characteristicvaluechanged',receive);
+  await connectionStep('הפעלת קבלת דגימות',()=>characteristic.startNotifications());
+  if(closed)return;
+  status(true);
+  $('disconnect').onclick=close;
+  $('disconnect').disabled=false;
+  const retry=$('retryCommands');
+  async function discoverCommands(){
+   retry.hidden=true;
+   benchStatus.textContent='Bluetooth מחובר. מחפש תמיכה בכפתורי התדר…';
+   let timer;
+   try{
+    const link=await Promise.race([
+     service.getCharacteristic(commandId),
+     new Promise((_,reject)=>{
+      timer=setTimeout(()=>reject(new Error('החיפוש לא הסתיים בזמן')),5000);
+     })
+    ]);
+    if(closed)return;
+    if(!link.properties.write)throw new Error('ערוץ הפקודות אינו תומך בכתיבה');
+    const response=await connectionStep('איתור ערוץ אישור ביצוע',()=>service.getCharacteristic(resultId),5000);
+    if(closed)return;
+    await connectionStep('הרשמה לאישורי ביצוע',()=>response.startNotifications(),5000);
+    if(closed)return;
+    resultLink=response;
+    commandLink=link;
+    benchStatus.textContent='כפתורי התדר זמינים לבדיקת שולחן כשהאלקטרודות מנותקות מאדם.';
+    updateButtons();
+   }catch(error){
+    if(closed)return;
+    benchStatus.textContent='Bluetooth מחובר. כפתורי התדר אינם זמינים. '+error.message;
+    retry.hidden=false;
+   }finally{
+    clearTimeout(timer);
+   }
+  }
+  retry.onclick=discoverCommands;
+  void discoverCommands();
+  if(!closed&&!received)message('מחובר ב־Bluetooth. ממתין לדגימות מהחיישן.');
+ }catch(e){
+  if(closed)return;
+  close();
+  const detail=e.name==='NotFoundError'?'הבקר או ערוץ ה־BLE לא נמצאו. '+e.message:'חיבור Bluetooth נכשל. '+e.message;
+  benchStatus.textContent=detail;
+  message(detail,true);
+ }
+};
+es.addEventListener('status',e=>{const s=JSON.parse(e.data);if(connected&&!s.connected){detector.reset();motion={state:'unknown',speed:0,events:[]};if(latest)logEvent('disconnected',{...latest,host_ms:Date.now()});}connected=s.connected;$('received').textContent=s.received;$('rejected').textContent=s.rejected;$('status').textContent=s.connecting?'מתחבר…':s.connected?'מחובר · '+s.port:'מנותק';$('status').className='status'+(s.connected?' good':'');if(s.error)message(s.error,true);});
+es.addEventListener('note',e=>message(JSON.parse(e.data)));es.addEventListener('samples',e=>{for(const s of JSON.parse(e.data)){if(s.reset){resetCount++;message('זוהה איפוס בבקר. ייחוס ה־Pitch המקומי לא משתנה אוטומטית.');}if(s.reset)logEvent('sensor_reset',s);else if(latest&&(s.time_ms-latest.time_ms>250||s.time_ms<=latest.time_ms))logEvent('data_gap',s);motion=detector.update(s,{restSpeed:Number($('restSpeed').value),moveSpeed:Number($('moveSpeed').value),restMs:Number($('restMs').value)});for(const event of motion.events)logEvent(event,s);latest=s;samples.push(s);if(calibration)calibration.v.push(s.pitch_deg);if(recording){recordRows.push({elapsed_s:(performance.now()-recordStart)/1000,...s,shank_pitch_deg:computed(s),pitch_zero_deg:zero,pitch_direction:sign,pitch_in_range:Math.abs(computed(s))<=80?1:0,reset_number:resetCount,motion_state:motion.state,motion_events:motion.events.join('|'),euler_speed_deg_s:motion.speed,rest_speed_deg_s:Number($('restSpeed').value),move_speed_deg_s:Number($('moveSpeed').value),rest_duration_ms:Number($('restMs').value),impact_state:'unavailable',gait_phase:'unavailable',posture:'unknown',suggested_pause:motion.state==='rest'?1:0});if(recordRows.length>=400000)finish('ההקלטה נעצרה במגבלת 400,000 דגימות');}}const cutoff=Date.now()-65000;while(samples.length&&samples[0].host_ms<cutoff)samples.shift();});
+$('import').onchange=async()=>{try{const file=$('import').files[0];if(!file)return;const lines=(await file.text()).replace(/^\uFEFF/,'').trim().split(/\r?\n/),h=lines.shift().split(',');if(!h.includes('elapsed_s')||!h.includes('shank_pitch_deg'))throw Error('נדרש CSV שנשמר בממשק עם elapsed_s ו־shank_pitch_deg');compare=lines.map(l=>{const a=l.split(',');return {t:Number(a[h.indexOf('elapsed_s')]),v:Number(a[h.indexOf('shank_pitch_deg')])};}).filter(x=>Number.isFinite(x.t)&&Number.isFinite(x.v));$('compareInfo').textContent=`${file.name} · ${compare.length} דגימות`;lastDraw=0;}catch(e){message(e.message,true);}};$('clearCompare').onclick=()=>{compare=[];$('compareInfo').textContent='ההשוואה מיושרת לתחילת ההקלטות';};
+function plot(id,series,min,max,limits=[]){const c=$(id),rect=c.getBoundingClientRect(),dpr=devicePixelRatio||1;if(c.width!==Math.round(rect.width*dpr)||c.height!==Math.round(rect.height*dpr)){c.width=rect.width*dpr;c.height=rect.height*dpr;}const ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);const w=rect.width,h=rect.height,L=50,R=15,T=18,B=30;ctx.clearRect(0,0,w,h);const all=series.flatMap(s=>s.points);let tmin=all.length?Math.min(...all.map(x=>x.t)):0,tmax=all.length?Math.max(...all.map(x=>x.t)):Number($('window').value);if(tmax-tmin<.1)tmax=tmin+1;const x=t=>L+(t-tmin)/(tmax-tmin)*(w-L-R),y=v=>T+(max-v)/(max-min)*(h-T-B);ctx.font='11px Arial';ctx.textAlign='right';for(let i=0;i<=4;i++){const v=min+(max-min)*i/4;ctx.strokeStyle='#29384c';ctx.beginPath();ctx.moveTo(L,y(v));ctx.lineTo(w-R,y(v));ctx.stroke();ctx.fillStyle='#9aaec6';ctx.fillText(v.toFixed(0),L-8,y(v)+4);}ctx.textAlign='center';for(let i=0;i<=4;i++){const t=tmin+(tmax-tmin)*i/4;ctx.fillText(t.toFixed(1)+'s',x(t),h-7);}for(const v of limits){ctx.setLineDash([6,5]);ctx.strokeStyle='#9aaec6';ctx.beginPath();ctx.moveTo(L,y(v));ctx.lineTo(w-R,y(v));ctx.stroke();}ctx.setLineDash([]);ctx.save();ctx.beginPath();ctx.rect(L,T,w-L-R,h-T-B);ctx.clip();for(const s of series){ctx.strokeStyle=s.color;ctx.lineWidth=1.7;ctx.beginPath();let prev=null;for(const p of s.points){if(!Number.isFinite(p.v)){prev=null;continue;}if(!prev||(s.wrap&&Math.abs(p.v-prev.v)>180))ctx.moveTo(x(p.t),y(p.v));else ctx.lineTo(x(p.t),y(p.v));prev=p;}ctx.stroke();}ctx.restore();}
+function frame(now){requestAnimationFrame(frame);if(recording){const seconds=(now-recordStart)/1000;$('recordInfo').textContent=`● ${seconds.toFixed(1)} שניות · ${recordRows.length} דגימות`;if(recordDuration&&seconds>=recordDuration)finish('ההקלטה הסתיימה בתום הזמן שנבחר');if(latest&&Date.now()-latest.host_ms>3000)finish('ההקלטה נעצרה: אין נתונים במשך 3 שניות');}if(calibration&&now-calibration.start>=1000){const v=calibration.v,range=v.length?Math.max(...v)-Math.min(...v):Infinity;if(v.length>=20&&range<=2){zero=v.reduce((a,b)=>a+b,0)/v.length;$('zero').value=zero.toFixed(4);$('zeroInfo').textContent=`אפס נקבע: ${zero.toFixed(2)}° · תנודה ${range.toFixed(2)}°`;}else $('zeroInfo').textContent='הכיול לא נשמר: תנועה גדולה מ־2° או מעט מדי דגימות. נסה שוב.';calibration=null;}if(now-lastDraw<100)return;lastDraw=now;const fresh=connected&&latest&&Date.now()-latest.host_ms<1000;const ms=fresh?motion.state:'unknown';$('motionState').textContent=({unknown:'לא ידוע',rest:'מנוחה זוויתית',moving:'בתנועה'})[ms];$('motionSpeed').textContent=fresh?`מדד מהירות זוויתית: ${motion.speed.toFixed(1)} °/s`: 'אין נתונים עדכניים';$('pauseHint').textContent=ms==='rest'?'השהיה מוצעת עקב מנוחה · חיווי בלבד':ms==='moving'?'תנועה מזוהה · ללא פקודת גירוי':'לא ניתן לקבוע מצב';if(latest){$('roll').textContent=latest.roll_deg.toFixed(2)+'°';$('pitch').textContent=latest.pitch_deg.toFixed(2)+'°';$('yaw').textContent=latest.yaw_deg.toFixed(2)+'°';const a=computed(latest);$('shank').textContent=a.toFixed(2)+'°';$('rangeState').textContent=Math.abs(a)<=80?'בתוך הטווח ‎−80°…+80°':'מחוץ לטווח ‎±80°';$('rangeState').className=Math.abs(a)<=80?'':'warn';$('legDrawing').setAttribute('transform',`rotate(${a} 115 40)`);$('fwcal').textContent=latest.calibrated===1?'פעיל':'לא הושלם';$('missing').textContent=latest.missing_packets??'—';$('errors').textContent=latest.uart_errors??'—';$('overflow').textContent=`${latest.rx_overflows??'—'} / ${latest.dropped_lines??'—'}`;const age=Date.now()-latest.host_ms;$('freshness').textContent=`נתון אחרון לפני ${(age/1000).toFixed(1)} שניות`;$('freshness').className=age>1000?'warn':'subtle';const recent=samples.filter(s=>s.host_ms>Date.now()-2000);$('rate').textContent=recent.length>1?((recent.length-1)*1000/(recent.at(-1).host_ms-recent[0].host_ms||1)).toFixed(1)+' Hz':'—';$('accelState').textContent=latest.accelAvailable?'מתקבלות תאוצות ביחידות SI; יש לאשר אם כוללות כבידה.':'אין תאוצות בשידור הנוכחי. נדרשת הרחבה של קושחת הבקר.';if(latest.accelAvailable)$('accelValues').textContent=['ax_mps2','ay_mps2','az_mps2'].map((k,i)=>'XYZ'[i]+': '+latest[k].toFixed(3)).join(' · ');}
+const win=Number($('window').value),visible=samples.filter(s=>s.host_ms>Date.now()-win*1000),origin=recording?recordStart:null,t0=visible[0]?.host_ms||Date.now();const time=s=>recording?(s.host_ms-(Date.now()-(now-recordStart)))/1000:(s.host_ms-t0)/1000;
+plot('anglesPlot',['roll_deg','pitch_deg','yaw_deg'].map((k,i)=>({color:colors[i],wrap:true,points:visible.map(s=>({t:time(s),v:s[k]}))})),-180,180);
+const shankPoints=visible.map(s=>({t:time(s),v:computed(s)}));const series=[{color:colors[1],points:shankPoints}];if(compare.length)series.push({color:'#ba9bff',points:compare.filter(x=>x.t>=0&&x.t<=win)});plot('shankPlot',series,-100,100,[-80,80]);
+const accel=visible.filter(s=>s.accelAvailable),vals=accel.flatMap(s=>[s.ax_mps2,s.ay_mps2,s.az_mps2]),lim=Math.max(12,...vals.map(Math.abs));plot('accelPlot',['ax_mps2','ay_mps2','az_mps2'].map((k,i)=>({color:colors[i],points:accel.map(s=>({t:time(s),v:s[k]}))})),-lim,lim);}
+requestAnimationFrame(frame);window.addEventListener('beforeunload',e=>{if(recording){e.preventDefault();e.returnValue='';}});
+</script></html>
