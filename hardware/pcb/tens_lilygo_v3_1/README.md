@@ -43,6 +43,8 @@
 ## הזמנת רכיבים
 `production/order_list.xlsx` כולל לכל רכיב datasheet, קישור ל-Mouser ישראל, מלאי ומחיר מ-22.12.2026. את `production/mouser_bom.csv` אפשר להעלות לכלי ה-BOM של Mouser. ה-LILYGO, לוח ה-BNO086, הסוללה והמעגל המודפס לא נכללים ברשימה.
 
+`production/digikey_bom.xlsx` מיועד להזמנה מ-DigiKey ישראל. הגיליון הראשון מוכן להעלאה, והשני כולל מלאי ומחיר מ-27.12.2026 ואת הרכיבים שהוחלפו. U1 לא נכלל בו.
+
 ## מיפוי GPIO
 
 | GPIO | תפקיד | מול ה-README מ-22.12 |

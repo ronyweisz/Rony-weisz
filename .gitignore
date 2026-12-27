@@ -16,5 +16,12 @@ Thumbs.db
 *_imu.csv
 *_frames.csv
 *_info.json
+IMU.csv
+Frames.csv
+Pose.csv
+Synchronized.csv
+Validation.csv
+# Synthetic demo clip that GaitLab needs
+!software/gaitlab/demo.mp4
 # Secrets
 .env

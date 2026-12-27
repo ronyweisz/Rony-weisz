@@ -8,3 +8,9 @@
 *.pdf binary
 *.png binary
 *.zip binary
+*.webp binary
+*.mp4 binary
+*.wasm binary
+*.task binary
+software/gaitlab/vendor/** -text linguist-vendored
+*.bat text eol=crlf

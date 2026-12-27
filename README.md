@@ -30,14 +30,21 @@ flowchart LR
 | תיקייה | תוכן |
 |---|---|
 | [`software/tens-imu`](software/tens-imu) | קושחת הבקר (Arduino, ESP32) וממשק המחשב |
-| [`software/gait-recorder`](software/gait-recorder) | אפליקציית הטלפון לניסוי ההליכה: וידאו וחיישן בהקלטה אחת |
+| [`software/gaitlab`](software/gaitlab) | **האפליקציה העדכנית לניסוי ההליכה**, GaitLab 2.4.0: הקלטה, ניתוח וידאו, סנכרון, Bland–Altman ודוחות |
+| [`software/gait-recorder`](software/gait-recorder) | אפליקציית ההקלטה הראשונה, ש-GaitLab מחליפה. לעיון |
 | [`software/motion-lab`](software/motion-lab) | אפליקציית הטלפון הקודמת, מ-21.12.2026 |
-| [`hardware/pcb/tens_lilygo_v3_1`](hardware/pcb/tens_lilygo_v3_1) | **הכרטיס העדכני**, גרסה 3.1: KiCad, קובצי ייצור ורשימת הזמנה |
+| [`hardware/pcb/tens_lilygo_v3_1`](hardware/pcb/tens_lilygo_v3_1) | **הכרטיס העדכני**, גרסה 3.1: KiCad, קובצי ייצור ורשימות הזמנה ל-Mouser ול-DigiKey |
 | [`hardware/pcb/viewer_3d`](hardware/pcb/viewer_3d) | תצוגה תלת-ממדית מפורקת של הכרטיס, בקובץ HTML אחד |
 | [`hardware/enclosure`](hardware/enclosure) | מארז מודפס לחיישן: STL ומקור OpenSCAD |
 | [`hardware/archive`](hardware/archive) | גרסאות קודמות של הכרטיס, לעיון בלבד |
 | [`presentations`](presentations) | מצגת הסבר הסכמה, גרסה 3.1 |
 | [`docs`](docs) | תיאור המערכת, יומן הפיתוח ופרוטוקול הניסוי |
+
+## GaitLab
+
+![מרכז הניסויים של GaitLab, עם נתוני הדגמה סינתטיים](docs/images/gaitlab/experiment_center.png)
+
+כל הנתונים והדמות בצילומי המסך סינתטיים. שכבת האנטומיה היא המחשה כללית, מבוססת על תמונות שנוצרו בבינה מלאכותית, ואינה מתאימה לקביעת מקום לאלקטרודות.
 
 ## מצב נוכחי (27.12.2026)
 
@@ -47,7 +54,7 @@ flowchart LR
 | שליטה בעוצמה (2× MCP4131) | הקושחה עוברת קומפילציה, לא נבדקה על חומרה |
 | כרטיס 3.1 | תכנון גמור, ERC ו-DRC בלי שגיאות. לא יוצר ולא נבדק |
 | מארז ה-IMU | קבצים מוכנים. ההתאמה לכרטיס החיישן דורשת הדפסת ניסיון |
-| אפליקציית ההקלטה | נבדקה במחשב עם חיישן ומצלמה מדומים. לא נבדקה בטלפון או מול הבקר |
+| GaitLab 2.4.0 | 34 בדיקות אוטומטיות עוברות, ונבדקה במחשב עם חיישן ומצלמה מדומים. לא נוסתה עם טלפון, בקר או Drive אמיתיים |
 | ניסוי ההליכה | טרם בוצע |
 
 ### הקושחה לא מתאימה עדיין לכרטיס 3.1
@@ -64,7 +71,8 @@ flowchart LR
 
 - **קושחה וממשק מחשב:** ההוראות ב-[README של התוכנה](software/tens-imu/README.md).
 - **כרטיס:** פותחים את `tens_lilygo.kicad_pro` ב-KiCad 7 ומעלה. לפני הזמנה עוברים על "לבדוק לפני הזמנת הכרטיס" ב-[README של הכרטיס](hardware/pcb/tens_lilygo_v3_1/README.md).
-- **ניסוי ההליכה:** [הפרוטוקול](docs/gait-experiment.md), ואחריו [הוראות האפליקציה](software/gait-recorder/README.md).
+- **ניסוי ההליכה:** [הפרוטוקול](docs/gait-experiment.md), ואחריו [GaitLab](software/gaitlab/README_app.md). ב-Windows מפעילים את `START-GaitLab.bat`. יש מצב הדגמה שעובד בלי חומרה.
+- **הזמנת רכיבים:** [Mouser](hardware/pcb/tens_lilygo_v3_1/production/order_list.xlsx) או [DigiKey](hardware/pcb/tens_lilygo_v3_1/production/digikey_bom.xlsx). בקובץ של DigiKey חסר U1, הממיר ל-5V, ויש בו כמה רכיבים חלופיים.
 - **מצגת:** [PDF](presentations/TENS_schematic_v3.1.pdf) או [PowerPoint](presentations/TENS_schematic_v3.1.pptx).
 
 ## מסמכים
@@ -81,11 +89,15 @@ flowchart LR
 - [ ] למדוד את המתח על רגלי גלגלות העוצמה בכל מצבי העבודה.
 - [ ] לבדוק את הכיוון של SW1 במולטימטר לפני הלחמה.
 - [ ] לאמת את התדר בפועל ואת ההשהיה מקצה לקצה באוסצילוסקופ.
-- [ ] להקליט ניסיון ראשון באפליקציה עם הטלפון והבקר, ואז לבצע את ניסוי ההליכה.
+- [ ] להקליט ניסיון ראשון ב-GaitLab עם הטלפון והבקר, לפי [TESTS.md](software/gaitlab/docs/TESTS.md), ואז לבצע את ניסוי ההליכה.
+- [ ] לקבוע עם המנחים את ספי האיכות ב-GaitLab ולעבור איתם על התוכן האנטומי.
+- [ ] לבחור את U1: ‏TSR 1-2450, או TSR 1.5-2450E שכבר בשימוש.
 
 ## קרדיטים
 
 - השמות על הכרטיס: Omri Roni Weisz and Shaked Zur.
 - מודל ה-LILYGO ב-`TENS2.3dshapes` מבוסס על [TTGO-T-Display של LilyGO](https://github.com/Xinyuan-LilyGO/TTGO-T-Display), ברישיון MIT, Copyright (c) 2020 Xinyuan-LilyGO.
+- תמונות האנטומיה ב-GaitLab מבוססות על מאגר anatomy, ברישיון MIT, Copyright (c) 2026 Nyxera0x, whaleyxbt. [נוסח הרישיון](software/gaitlab/assets/LICENSE-anatomy.txt).
+- זיהוי התנוחה ב-GaitLab: ‏MediaPipe Tasks Vision 0.10.21 והמודל Pose Landmarker של Google, ברישיון Apache 2.0. [נוסח הרישיון](software/gaitlab/vendor/mediapipe/LICENSE).
 
 </div>

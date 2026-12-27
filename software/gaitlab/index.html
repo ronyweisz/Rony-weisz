@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GaitLab</title>
+<meta name="description" content="GaitLab, Biomedical Gait Research Platform">
+<meta name="theme-color" content="#0d3b66">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app"><noscript>GaitLab needs JavaScript.</noscript></div>
+<div id="toasts"></div>
+<script>
+// Opened by double click: browsers block the app's files, the camera and Bluetooth this way. Say what to do.
+if(location.protocol==='file:') document.querySelector('#app').innerHTML='<main class="page" style="grid-column:1/-1"><section class="card"><h1>GaitLab לא נפתחת בלחיצה על הקובץ הזה</h1><p style="margin-top:12px"><b>ב־Windows:</b> חלץ את כל ה־ZIP, ובתיקייה לחץ פעמיים על <b dir="ltr">START-GaitLab.bat</b>.</p><p><b>באנדרואיד:</b> הפעל את Simple HTTP Server על התיקייה ופתח <b dir="ltr">http://127.0.0.1:8080</b>.</p><p dir="ltr" lang="en">On Windows, extract the ZIP and double-click START-GaitLab.bat. On Android, serve the folder and open http://127.0.0.1:8080.</p></section></main>';
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
