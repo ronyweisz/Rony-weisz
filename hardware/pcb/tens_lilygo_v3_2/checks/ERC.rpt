@@ -1,0 +1,225 @@
+ERC report (2026-12-27T23:19:27+0000, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(27.94 mm, 40.64 mm): Symbol #PWR01 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(25.40 mm, 60.96 mm): Symbol #PWR66 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(35.56 mm, 60.96 mm): Symbol #PWR67 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(45.72 mm, 60.96 mm): Symbol #PWR69 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(58.42 mm, 53.34 mm): Symbol #PWR02 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(73.66 mm, 43.18 mm): Symbol #PWR03 [GND]
+[lib_symbol_mismatch]: Symbol '+9V' doesn't match copy in library 'power'
+    ; warning
+    @(121.92 mm, 35.56 mm): Symbol #PWR10 [+9V]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(38.10 mm, 129.54 mm): Symbol #PWR30 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(121.92 mm, 60.96 mm): Symbol #PWR06 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(38.10 mm, 132.08 mm): Symbol #PWR31 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(38.10 mm, 134.62 mm): Symbol #PWR32 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(137.16 mm, 43.18 mm): Symbol #PWR08 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(68.58 mm, 139.70 mm): Symbol #PWR33 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(58.42 mm, 144.78 mm): Symbol #PWR34 [GND]
+[lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
+    ; warning
+    @(149.86 mm, 46.99 mm): Symbol D2 [LED]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(149.86 mm, 50.80 mm): Symbol #PWR07 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(111.76 mm, 114.30 mm): Symbol #PWR39 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(165.10 mm, 43.18 mm): Symbol #PWR09 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(111.76 mm, 134.62 mm): Symbol #PWR38 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(86.36 mm, 165.10 mm): Symbol #PWR35 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(86.36 mm, 170.18 mm): Symbol #PWR36 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(142.24 mm, 129.54 mm): Symbol #PWR37 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(187.96 mm, 43.18 mm): Symbol #PWR11 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(102.87 mm, 175.26 mm): Symbol #PWR43 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(142.24 mm, 149.86 mm): Symbol #PWR40 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(203.20 mm, 43.18 mm): Symbol #PWR12 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(102.87 mm, 182.88 mm): Symbol #PWR44 [GND]
+[lib_symbol_mismatch]: Symbol '+9V' doesn't match copy in library 'power'
+    ; warning
+    @(125.73 mm, 177.80 mm): Symbol #PWR45 [+9V]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(215.90 mm, 43.18 mm): Symbol #PWR13 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(154.94 mm, 157.48 mm): Symbol #PWR42 [+3V3]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(203.20 mm, 91.44 mm): Symbol #PWR25 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(142.24 mm, 172.72 mm): Symbol #PWR41 [GND]
+[lib_symbol_mismatch]: Symbol '+5V' doesn't match copy in library 'power'
+    ; warning
+    @(220.98 mm, 35.56 mm): Symbol #PWR15 [+5V]
+[lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
+    ; warning
+    @(227.33 mm, 46.99 mm): Symbol D3 [LED]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(227.33 mm, 50.80 mm): Symbol #PWR14 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(148.59 mm, 185.42 mm): Symbol #PWR46 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(218.44 mm, 99.06 mm): Symbol #PWR26 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(157.48 mm, 185.42 mm): Symbol #PWR47 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(229.87 mm, 99.06 mm): Symbol #PWR27 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(241.30 mm, 86.36 mm): Symbol #PWR16 [GND]
+[lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
+    ; warning
+    @(241.30 mm, 102.87 mm): Symbol D5 [LED]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(241.30 mm, 106.68 mm): Symbol #PWR28 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(236.22 mm, 157.48 mm): Symbol #PWR58 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(198.12 mm, 205.74 mm): Symbol #PWR29 [GND]
+[lib_symbol_mismatch]: Symbol '+9V' doesn't match copy in library 'power'
+    ; warning
+    @(284.48 mm, 35.56 mm): Symbol #PWR18 [+9V]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(256.54 mm, 134.62 mm): Symbol #PWR48 [GND]
+[lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
+    ; warning
+    @(236.22 mm, 168.91 mm): Symbol D11 [LED]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(256.54 mm, 157.48 mm): Symbol #PWR51 [GND]
+[lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
+    ; warning
+    @(269.24 mm, 138.43 mm): Symbol D7 [LED]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(269.24 mm, 142.24 mm): Symbol #PWR49 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(303.53 mm, 68.58 mm): Symbol #PWR21 [GND]
+[lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
+    ; warning
+    @(269.24 mm, 161.29 mm): Symbol D9 [LED]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(269.24 mm, 165.10 mm): Symbol #PWR52 [GND]
+[lib_symbol_mismatch]: Symbol '2N7002' doesn't match copy in library 'Transistor_FET'
+    ; warning
+    @(312.42 mm, 60.96 mm): Symbol Q4 [2N7002]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(314.96 mm, 66.04 mm): Symbol #PWR19 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(314.96 mm, 132.08 mm): Symbol #PWR50 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(337.82 mm, 55.88 mm): Symbol #PWR20 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(314.96 mm, 154.94 mm): Symbol #PWR53 [GND]
+[lib_symbol_mismatch]: Symbol 'LED' doesn't match copy in library 'Device'
+    ; warning
+    @(347.98 mm, 46.99 mm): Symbol D6 [LED]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(347.98 mm, 50.80 mm): Symbol #PWR22 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(304.80 mm, 185.42 mm): Symbol #PWR57 [+3V3]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(325.12 mm, 177.80 mm): Symbol #PWR54 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(368.30 mm, 43.18 mm): Symbol #PWR23 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(299.72 mm, 226.06 mm): Symbol #PWR59 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(337.82 mm, 185.42 mm): Symbol #PWR55 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(383.54 mm, 43.18 mm): Symbol #PWR24 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(325.12 mm, 243.84 mm): Symbol #PWR56 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(358.14 mm, 218.44 mm): Symbol #PWR61 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(370.84 mm, 213.36 mm): Symbol #PWR60 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(358.14 mm, 248.92 mm): Symbol #PWR63 [GND]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(386.08 mm, 213.36 mm): Symbol #PWR64 [GND]
+[lib_symbol_mismatch]: Symbol '+3V3' doesn't match copy in library 'power'
+    ; warning
+    @(370.84 mm, 243.84 mm): Symbol #PWR62 [+3V3]
+[lib_symbol_mismatch]: Symbol 'GND' doesn't match copy in library 'power'
+    ; warning
+    @(388.62 mm, 226.06 mm): Symbol #PWR65 [GND]
+
+ ** ERC messages: 73  Errors 0  Warnings 73
