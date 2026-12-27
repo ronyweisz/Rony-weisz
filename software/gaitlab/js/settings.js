@@ -1,5 +1,5 @@
 // Settings live in localStorage. Every trial's metadata carries a copy of the ones used to process it.
-export const APP_VERSION='2.4.0';
+export const APP_VERSION='2.5.0';
 const KEY='gaitlab-settings';
 // Engineering defaults, to be replaced by the limits the study defines. They are not clinical limits.
 export const QUALITY_DEFAULTS={

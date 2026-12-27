@@ -30,7 +30,7 @@ flowchart LR
 | תיקייה | תוכן |
 |---|---|
 | [`software/tens-imu`](software/tens-imu) | קושחת הבקר (Arduino, ESP32) וממשק המחשב |
-| [`software/gaitlab`](software/gaitlab) | **האפליקציה העדכנית לניסוי ההליכה**, GaitLab 2.4.0: הקלטה, ניתוח וידאו, סנכרון, Bland–Altman ודוחות |
+| [`software/gaitlab`](software/gaitlab) | **האפליקציה העדכנית לניסוי ההליכה**, GaitLab 2.5.0: הקלטה, ניתוח וידאו, סנכרון, Bland–Altman, דוחות והדמיה של המערכת |
 | [`software/gait-recorder`](software/gait-recorder) | אפליקציית ההקלטה הראשונה, ש-GaitLab מחליפה. לעיון |
 | [`software/motion-lab`](software/motion-lab) | אפליקציית הטלפון הקודמת, מ-21.12.2026 |
 | [`hardware/pcb/tens_lilygo_v3_1`](hardware/pcb/tens_lilygo_v3_1) | **הכרטיס העדכני**, גרסה 3.1: KiCad, קובצי ייצור ורשימות הזמנה ל-Mouser ול-DigiKey |
@@ -46,6 +46,14 @@ flowchart LR
 
 כל הנתונים והדמות בצילומי המסך סינתטיים. שכבת האנטומיה היא המחשה כללית, מבוססת על תמונות שנוצרו בבינה מלאכותית, ואינה מתאימה לקביעת מקום לאלקטרודות.
 
+### הדמיית המערכת
+
+![הדמיית המערכת: רגל הולכת עם החיישן, הכרטיס, ה-TENS והאלקטרודות](docs/images/gaitlab/system_simulation.png)
+
+מסך תלת-ממדי שמראה איך תנועת השוק הופכת לגירוי. **הגירוי מדומה:** הכול מחושב, ושום דבר לא נשלח לבקר או ל-TENS.
+
+המסך מציע גם מיקום לאלקטרודות. הגובה בקדמת הירך, 10 ס"מ מעל הברך, נלקח ממחקר. **המיקום באחורי הירך והמרחק של 9 ס"מ בין האלקטרודות הם שיקול הנדסי, ולא נבדקו במחקר.** זו לא המלצה רפואית. המקורות והחישוב ב-[SYSTEM.md](software/gaitlab/docs/SYSTEM.md).
+
 ## מצב נוכחי (27.12.2026)
 
 | חלק | מצב |
@@ -54,7 +62,7 @@ flowchart LR
 | שליטה בעוצמה (2× MCP4131) | הקושחה עוברת קומפילציה, לא נבדקה על חומרה |
 | כרטיס 3.1 | תכנון גמור, ERC ו-DRC בלי שגיאות. לא יוצר ולא נבדק |
 | מארז ה-IMU | קבצים מוכנים. ההתאמה לכרטיס החיישן דורשת הדפסת ניסיון |
-| GaitLab 2.4.0 | 34 בדיקות אוטומטיות עוברות, ונבדקה במחשב עם חיישן ומצלמה מדומים. לא נוסתה עם טלפון, בקר או Drive אמיתיים |
+| GaitLab 2.5.0 | 42 בדיקות אוטומטיות עוברות, ונבדקה במחשב עם חיישן ומצלמה מדומים. לא נוסתה עם טלפון, בקר או Drive אמיתיים |
 | ניסוי ההליכה | טרם בוצע |
 
 ### הקושחה לא מתאימה עדיין לכרטיס 3.1
@@ -99,5 +107,6 @@ flowchart LR
 - מודל ה-LILYGO ב-`TENS2.3dshapes` מבוסס על [TTGO-T-Display של LilyGO](https://github.com/Xinyuan-LilyGO/TTGO-T-Display), ברישיון MIT, Copyright (c) 2020 Xinyuan-LilyGO.
 - תמונות האנטומיה ב-GaitLab מבוססות על מאגר anatomy, ברישיון MIT, Copyright (c) 2026 Nyxera0x, whaleyxbt. [נוסח הרישיון](software/gaitlab/assets/LICENSE-anatomy.txt).
 - זיהוי התנוחה ב-GaitLab: ‏MediaPipe Tasks Vision 0.10.21 והמודל Pose Landmarker של Google, ברישיון Apache 2.0. [נוסח הרישיון](software/gaitlab/vendor/mediapipe/LICENSE).
+- הדמיית המערכת ב-GaitLab: ‏three.js ברישיון MIT ([נוסח](software/gaitlab/vendor/three/LICENSE.txt)), דמות מ-MakeHuman ברישיון CC0, ומודלים של רכיבים מספריית KiCad ברישיון CC BY-SA 4.0 עם החריג של KiCad. [פירוט המקורות](software/gaitlab/assets/LICENSE-system.txt).
 
 </div>

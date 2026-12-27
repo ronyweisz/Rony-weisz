@@ -13,7 +13,8 @@
 | Anatomy | `anatomy.js` (נתונים), `nerve-map.js` (ציור), `heel-raise.js` (נתוני הרמת העקב) | מידע לעיון, בלי קשר לבקרת הגירוי |
 | Experiment centre | `center.js` (שלבים, חודש, יעד ותכנון), `reel.js` (ההליכה בראש המסך), `screens/dashboard.js` | מסך הבית. היעד, התכנון והרשימה היומית נשמרים ב־localStorage תחת `gaitlab-center`, רק במכשיר הזה, ואינם נכללים בייצוא או בדרייב |
 | Mapped video | `limb.js` (כיפוף וציור), `warp.js` (מתיחת התמונה ב־WebGL2, ובלעדיו ציור פשוט), `mapped.js` (יצירת הקובץ), `mp4.js` | שכבת אנטומיה על עותק של הווידאו |
-| UI | `app.js`, `ui.js`, `i18n.js`, `screens/*` | אחד עשר מסכים |
+| System simulation | `system-sim.js` (תנועה, תדר ולחיצות), `system-scene.js` (תלת־ממד), `screens/system.js` | הדמיה להצגה. לא קוראת חיישן ולא שולחת דבר. ראו SYSTEM.md |
+| UI | `app.js`, `ui.js`, `i18n.js`, `screens/*` | שנים עשר מסכים |
 
 `js/timing.js` עבר ללא שינוי מהאפליקציה הקודמת. `analysis.js`, `sync.js`, `stats.js` ו־`gait.js` הן פונקציות טהורות: אותם קבצים והגדרות נותנים תמיד אותה תוצאה.
 

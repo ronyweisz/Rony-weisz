@@ -25,7 +25,7 @@ public class GaitServer {
   readonly TcpListener listener;
   static readonly Dictionary<string, string> types = new Dictionary<string, string> {
     {".html","text/html;charset=utf-8"},{".js","text/javascript;charset=utf-8"},{".css","text/css;charset=utf-8"},{".png","image/png"},
-    {".webmanifest","application/manifest+json"},{".wasm","application/wasm"},{".task","application/octet-stream"},{".mp4","video/mp4"},{".md","text/markdown;charset=utf-8"},{".webp","image/webp"},{".txt","text/plain;charset=utf-8"}};
+    {".webmanifest","application/manifest+json"},{".wasm","application/wasm"},{".task","application/octet-stream"},{".mp4","video/mp4"},{".bin","application/octet-stream"},{".md","text/markdown;charset=utf-8"},{".webp","image/webp"},{".txt","text/plain;charset=utf-8"}};
   public GaitServer(string folder, int port) {
     root = Path.GetFullPath(folder).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
     listener = new TcpListener(IPAddress.Loopback, port);

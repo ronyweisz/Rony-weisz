@@ -1,0 +1,11 @@
+assets/system.bin (gzip) holds the 3D shapes of the system simulation. Sources:
+
+- Body: base mesh, targets and skin weights of MakeHuman (makehumancommunity/makehuman), CC0 1.0.
+  Cut, smoothed and reduced for this app. https://creativecommons.org/publicdomain/zero/1.0/
+- Control board: exported from the project's own KiCad files, version 3.1. Most component shapes come from
+  the KiCad 3D model library, CC BY-SA 4.0 with the KiCad library exception.
+- IMU enclosure: the project's own files, hardware/enclosure.
+
+The TENS, battery, bones, nerves and electrodes are drawn by js/system-scene.js. The TENS is a simplified
+drawing and carries no maker's mark. three.js: MIT, see vendor/three/LICENSE.txt.
+The file is made by tools/system-data.py.

@@ -21,6 +21,7 @@ const screens={
   analysis:[()=>L('ניתוח נתונים','Data Analysis'),'chart',()=>import('./screens/analysis.js')],
   history:[()=>L('היסטוריית ניסויים','Experiment History'),'list',()=>import('./screens/history.js')],
   anatomy:[()=>L('אנטומיה ועצבים','Anatomy & Nerves'),'bone',()=>import('./screens/anatomy.js')],
+  system:[()=>L('הדמיית המערכת','System Simulation'),'system',()=>import('./screens/system.js')],
   cloud:[()=>L('אחסון בענן','Cloud Storage'),'cloud',()=>import('./screens/cloud.js')],
   settings:[()=>L('הגדרות','Settings'),'gear',()=>import('./screens/settings.js')]
 };
@@ -55,7 +56,7 @@ function shell(){
   return page;
 }
 function more(){
-  const d=h('dialog',null,h('div.list',null,['calibrate','live','review','analysis','anatomy','cloud','settings'].map(id=>h('a.item',{href:'#/'+id,onclick:()=>d.close()},icon(screens[id][1]),h('b',null,screens[id][0]())))),h('div.row.end',null,h('button',{type:'button',onclick:()=>d.close()},L('סגירה','Close'))));
+  const d=h('dialog',null,h('div.list',null,['calibrate','live','review','analysis','anatomy','system','cloud','settings'].map(id=>h('a.item',{href:'#/'+id,onclick:()=>d.close()},icon(screens[id][1]),h('b',null,screens[id][0]())))),h('div.row.end',null,h('button',{type:'button',onclick:()=>d.close()},L('סגירה','Close'))));
   d.onclose=()=>d.remove();
   document.body.append(d);d.showModal();
 }
